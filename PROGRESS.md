@@ -13,3 +13,6 @@
 - Check the draft notes against a textbook. Start with the rate-limiting steps and the "Block an enzyme" notes.
 - Test on a real Samsung Galaxy A05.
 - 41 reactions have a molecule without a fixed formula (for example, glycogen). The carbon check cannot count them.
+
+## Changes
+- 2026-12-31: shorter About text.
