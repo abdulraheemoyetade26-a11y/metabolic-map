@@ -1,0 +1,52 @@
+// Purines, pyrimidines and deoxyribonucleotides.
+zone('pur', 'Purine synthesis and salvage', { fam: 'nucl', comp: 'c', at: 'BCH 202, 3.1 and BCH 301, 6.1, pages 217 and 237' },
+`r5p 0 0; prpp 0 1; pra 0 2; aicar 0 3; imp 0 4; xmp 1 4.6; gmp 1 5.8; amps 0 5; amp 0 6; hyp 1 2.4; gua 2 5; ade -1 5; gdp 1 7; adp 0 7; dgdp 1 8; dadp 0 8`, [
+['prps', 'r5p > prpp', 'PRPP synthetase', { ec: '2.7.6.1', g: 'PRPS1', c: 'ATP > AMP', cf: 'mg', one: 'Activates ribose 5-phosphate from the pentose phosphate pathway.', clin: 'Overactivity causes gout.', at: 'BCH 202, 3.1.1 and 3.5.3, page 217' }],
+['ppat', 'prpp > pra', 'PRPP amidotransferase', { f: 'Glutamine-PRPP amidotransferase', ec: '2.4.2.14', g: 'PPAT', c: 'gln + H2O > glu + PPi', cf: 'mg fes', rl: 1, one: 'The committed, rate-limiting step of purine synthesis.', act: 'PRPP.', inh: 'AMP, GMP and IMP.' }],
+['pur1', 'pra > aicar', 'Eight steps', { f: 'Purine ring synthesis, first part (GART, PFAS, PAICS and ADSL)', multi: 1, g: 'GART PFAS PAICS ADSL', c: 'gly + fthf + gln + asp + CO2 > thf + glu + fum', one: 'Eight steps, drawn as one. The ring grows on the ribose.', ex: 'N1: aspartate. C2 and C8: formyl-THF. N3 and N9: glutamine. C4, C5 and N7: glycine. C6: CO₂.' }],
+['atic', 'aicar > imp', 'ATIC', { f: 'AICAR transformylase / IMP cyclohydrolase', ec: '2.1.2.3', g: 'ATIC', c: 'fthf > thf + H2O', one: 'Closes the ring. IMP is the first purine.' }],
+['adss', 'imp > amps', 'Adenylosuccinate synthase', { lab: 'AMP-S synthase', ec: '6.3.4.4', g: 'ADSS2 ADSS1', c: 'asp + GTP > GDP + Pi', cf: 'mg', one: 'Uses GTP to make AMP.', inh: 'AMP.' }],
+['adsl', 'amps > amp', 'Adenylosuccinate lyase', { ec: '4.3.2.2', g: 'ADSL', c: '> fum', one: 'Releases fumarate. In muscle this is part of the purine nucleotide cycle.' }],
+['impdh', 'imp > xmp', 'IMP dehydrogenase', { ec: '1.1.1.205', g: 'IMPDH2', c: 'NAD + H2O > NADH', cf: 'k', one: 'Starts the route to GMP.', inh: 'GMP. Mycophenolate, which prevents transplant rejection.' }],
+['gmps', 'xmp > gmp', 'GMP synthase', { ec: '6.3.5.2', g: 'GMPS', c: 'gln + ATP > glu + AMP + PPi', one: 'Uses ATP to make GMP.' }],
+['hprt', 'hyp > imp', 'HGPRT', { f: 'Hypoxanthine-guanine phosphoribosyltransferase', ec: '2.4.2.8', g: 'HPRT1', c: 'prpp > PPi', cf: 'mg', one: 'Salvage. It uses old bases again and saves energy.', clin: 'Complete deficiency is Lesch-Nyhan syndrome: high uric acid, self-injury and movement disorder. It is X-linked.', at: 'BCH 202, 3.1.3 and 3.5.2, page 217' }],
+['hprtg', 'gua > gmp', 'HGPRT', { same: 'hprt', c: 'prpp > PPi' }],
+['aprt', 'ade > amp', 'APRT', { f: 'Adenine phosphoribosyltransferase', ec: '2.4.2.7', g: 'APRT', c: 'prpp > PPi', cf: 'mg', one: 'Salvage of adenine.' }],
+['ak', 'amp > adp', 'Adenylate kinase', { ec: '2.7.4.3', g: 'AK1', c: 'ATP > ADP', cf: 'mg', r: 1, one: 'Keeps AMP, ADP and ATP in balance.' }],
+['guk', 'gmp > gdp', 'Guanylate kinase', { ec: '2.7.4.8', g: 'GUK1', c: 'ATP > ADP', cf: 'mg', r: 1, one: 'Makes GDP.' }],
+['rnra', 'adp > dadp', 'Ribonucleotide reductase', { lab: 'RNR', f: 'Ribonucleotide reductase', ec: '1.17.4.1', g: 'RRM1 RRM2', c: 'thioredoxin > H2O', cf: 'fe', rl: 1, one: 'Makes the building blocks of DNA from ribonucleotides.', act: 'ATP.', inh: 'dATP and hydroxyurea. Hydroxyurea is also used in sickle cell disease.', at: 'BCH 202, 3.1.4, page 217' }],
+['rnrg', 'gdp > dgdp', 'RNR', { same: 'rnra', c: 'thioredoxin > H2O' }],
+]);
+
+zone('purd', 'Purine breakdown and uric acid', { fam: 'nucl', comp: 'c', at: 'BCH 202, 3.3, page 217' },
+`amp 0 0; ado 0 1; ino 0 2; hyp 0 3; xan 0 4; urate 0 5; gmp 1 1; guo 1 2; gua 1 3; imp 1 0`, [
+['nt5', 'amp > ado', "5'-Nucleotidase", { ec: '3.1.3.5', g: 'NT5E NT5C1A', c: 'H2O > Pi', one: 'Removes phosphate from AMP.' }],
+['ampd', 'amp > imp', 'AMP deaminase', { ec: '3.5.4.6', g: 'AMPD1', c: 'H2O > NH3', one: 'Important in muscle.', clin: 'Its deficiency causes muscle weakness on exercise.', at: 'BCH 202, 3.1.7, page 217' }],
+['ada', 'ado > ino', 'Adenosine deaminase', { ec: '3.5.4.4', g: 'ADA', c: 'H2O > NH3', cf: 'zn', one: 'Removes the amino group.', clin: 'Its deficiency causes severe combined immunodeficiency (SCID). dATP collects and stops DNA synthesis in lymphocytes.', at: 'BCH 202, 3.3.4, page 217' }],
+['pnp', 'ino > hyp', 'PNP', { f: 'Purine nucleoside phosphorylase', ec: '2.4.2.1', g: 'PNP', c: 'Pi > r1p', r: 1, one: 'Separates the base from the sugar.' }],
+['xo', 'hyp > xan', 'Xanthine oxidase', { ec: '1.17.3.2', g: 'XDH', c: 'O2 + H2O > H2O2', cf: 'mo fad fes', one: 'Makes xanthine, then uric acid.', inh: 'Allopurinol and febuxostat.', clin: 'Allopurinol treats gout.' }],
+['xo2', 'xan > urate', 'Xanthine oxidase', { same: 'xo', c: 'O2 + H2O > H2O2', one: 'Uric acid is the end product in humans. Humans have no uricase.' }],
+['nt5g', 'gmp > guo', "5'-Nucleotidase", { same: 'nt5', c: 'H2O > Pi' }],
+['pnpg', 'guo > gua', 'PNP', { same: 'pnp', c: 'Pi > r1p' }],
+['gda', 'gua > xan', 'Guanine deaminase', { ec: '3.5.4.3', g: 'GDA', c: 'H2O > NH3', cf: 'zn', one: 'Changes guanine to xanthine.' }],
+]);
+
+zone('pyr_', 'Pyrimidines and thymidylate', { fam: 'nucl', comp: 'c', at: 'BCH 202, 3.2 and 3.4, page 217' },
+`gln 0 0; cp 0 1; casp 0 2; dho 0 3; oro@m 0 4; omp 0 5; ump 0 6; udp 0 7; utp 1 7; ctp 1 6; dudp 0 8; dump 1 8; dtmp 2 8; prpp 1 4.2; ura 1 5; bala 2 5.3; thy 2 6.7; baiba 3 6.7`, [
+['cad1', 'gln > cp', 'CPS II', { f: 'Carbamoyl phosphate synthetase II (part of CAD)', ec: '6.3.5.5', g: 'CAD', c: 'HCO3 + 2 ATP > glu + 2 ADP + Pi', cf: 'mg zn', rl: 1, one: 'The rate-limiting step. It is in the cytosol and takes nitrogen from glutamine.', act: 'PRPP.', inh: 'UTP.' }],
+['cad2', 'cp > casp', 'ATCase', { f: 'Aspartate transcarbamoylase (part of CAD)', ec: '2.1.3.2', g: 'CAD', c: 'asp > Pi', one: 'Adds aspartate.' }],
+['cad3', 'casp > dho', 'Dihydroorotase', { f: 'Dihydroorotase (part of CAD)', ec: '3.5.2.3', g: 'CAD', c: '> H2O', cf: 'zn', r: 1, one: 'Closes the ring.' }],
+['dhodh', 'dho > oro@m', 'DHODH', { f: 'Dihydroorotate dehydrogenase', ec: '1.3.5.2', g: 'DHODH', c: '> CoQH2', cf: 'fmn', one: 'The only step on the mitochondrial inner membrane.', inh: 'Leflunomide.' }],
+['umps1', 'oro@m + prpp > omp', 'UMP synthase', { f: 'Orotate phosphoribosyltransferase (UMP synthase)', ec: '2.4.2.10', g: 'UMPS', c: '> PPi', cf: 'mg', one: 'Adds the sugar after the ring is complete. Purines do the opposite.', clin: 'Its deficiency is orotic aciduria: megaloblastic anaemia that does not respond to folate or B12. Treatment is uridine. Blood ammonia is normal, which separates it from OTC deficiency.' }],
+['umps2', 'omp > ump', 'OMP decarboxylase', { f: 'OMP decarboxylase (UMP synthase)', ec: '4.1.1.23', g: 'UMPS', c: '> CO2', one: 'Makes UMP.' }],
+['cmpk', 'ump > udp', 'UMP kinase', { ec: '2.7.4.14', g: 'CMPK1', c: 'ATP > ADP', cf: 'mg', r: 1, one: 'Makes UDP.' }],
+['ndk', 'udp > utp', 'NDP kinase', { f: 'Nucleoside diphosphate kinase', ec: '2.7.4.6', g: 'NME1', c: 'ATP > ADP', cf: 'mg', r: 1, one: 'Makes UTP. UTP activates sugars.' }],
+['ctps', 'utp > ctp', 'CTP synthase', { ec: '6.3.4.2', g: 'CTPS1', c: 'gln + ATP > glu + ADP + Pi', cf: 'mg', one: 'Adds an amino group from glutamine.' }],
+['rnru', 'udp > dudp', 'RNR', { same: 'rnra', c: 'thioredoxin > H2O' }],
+['dut', 'dudp > dump', 'To dUMP', { f: 'dUDP to dUTP, then dUTPase', ec: '3.6.1.23', g: 'DUT', c: 'H2O > Pi', cf: 'mg', one: 'Keeps uracil out of DNA.' }],
+['tymsd', 'dump > dtmp', 'Thymidylate synthase', { ec: '2.1.1.45', g: 'TYMS', c: 'mthf > dhf', rl: 1, one: 'Adds a methyl group from folate. The product goes only into DNA.', inh: '5-Fluorouracil. Methotrexate acts indirectly, because it stops the return of folate.', at: 'BCH 202, 3.2.3, page 217' }],
+['urad', 'ump > ura', 'To uracil', { f: 'Uridine 5\'-nucleotidase, then uridine phosphorylase', multi: 1, c: 'H2O + Pi > Pi + r1p', nb: 'Two steps.', one: 'Two steps, drawn as one.' }],
+['dpyd', 'ura > bala', 'Three steps', { f: 'Dihydropyrimidine dehydrogenase, dihydropyrimidinase and β-ureidopropionase', ec: '1.3.1.2', g: 'DPYD DPYS UPB1', c: 'NADPH + 2 H2O > NADP + CO2 + NH3', one: 'Three steps, drawn as one. The products dissolve in water, so they cause no gout.', clin: 'A person with low DPYD can have severe toxicity from 5-fluorouracil.' }],
+['dtmpd', 'dtmp > thy', 'To thymine', { f: 'Thymidine formation, then thymidine phosphorylase', multi: 1, g: 'TYMP', nb: 'Two steps.', one: 'Two steps, drawn as one.' }],
+['thyd', 'thy > baiba', 'Three steps', { same: 'dpyd', c: 'NADPH + 2 H2O > NADP + CO2 + NH3', one: 'Thymine gives β-aminoisobutyrate.' }],
+]);

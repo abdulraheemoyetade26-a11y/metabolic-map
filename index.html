@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metabolic map</title>
+<meta name="claude:search" content="One connected, interactive map of human metabolism for medical and biochemistry students. Zoom from the whole cell to one enzyme, search enzymes, vitamins, drugs and diseases, see fed, fasting, starvation, exercise and diabetes in each tissue, trace a route, block an enzyme, take a quiz, and turn molecules and ATP synthase in 3D. Also: metabolic pathways chart, glycolysis, citric acid cycle, urea cycle, fat, amino acids, nucleotides, haem.">
+<meta name="description" content="One connected, interactive map of human metabolism for medical and biochemistry students.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="look" content="#ffd3de">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="map" tabindex="0" role="img" aria-label="Metabolic map. Arrow keys move it, plus and minus zoom. To read each pathway as text, open Pathways."></canvas>
+<header id="top" class="card"><h1>Metabolic map</h1><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search" aria-label="Search enzymes, molecules, vitamins, drugs, diseases or a course code"></header>
+<div id="found" class="card" hidden></div>
+<div id="left">
+  <nav id="dock" class="card" aria-label="Tools">
+    <button data-sheet="paths"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="9" r="3"/><circle cx="8" cy="19" r="3"/><path d="M8 6l8 2M17 11l-7 6"/></svg>Pathways</button>
+    <button data-sheet="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.8"/><path d="M5 10h14M12 9v6M12 15l-4 7M12 15l4 7"/></svg>Body</button>
+    <button data-sheet="trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-7 16-5 16-12a4 4 0 0 0-8 0"/><circle cx="4" cy="20" r="1.6"/><path d="M9 6l3 3 3-3"/></svg>Journeys</button>
+    <button data-sheet="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a4 4 0 1 1 5.8 3.6c-1.2.7-1.8 1.4-1.8 3"/><circle cx="12" cy="19.5" r=".9"/></svg>Quiz</button>
+    <button data-sheet="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.7"/><circle cx="8" cy="17" r="2.7"/></svg>Tools</button>
+  </nav>
+  <section id="sheet" class="card" hidden aria-label="Tool"></section>
+  <section id="trip" class="card" hidden aria-label="Guided journey"></section>
+  <section id="quiz" class="card" hidden aria-label="Quiz"></section>
+</div>
+<div id="zoom" class="card"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-all" aria-label="Show the whole map">All</button></div>
+<div id="now" class="card" hidden role="status"></div>
+<aside id="panel" class="card" hidden aria-label="Details"></aside>
+<section id="stage" hidden role="dialog" aria-modal="true" aria-labelledby="stage-t">
+  <header><h2 id="stage-t"></h2><button id="stage-x">Close</button></header>
+  <div id="view"></div>
+  <footer id="stage-f"></footer>
+</section>
+<noscript><p style="position:relative;padding:20px">This map needs JavaScript. Please switch it on.</p></noscript>
+<script src="data/core.js"></script>
+<script src="data/pathways/01-carbohydrates.js"></script>
+<script src="data/pathways/02-mitochondrion.js"></script>
+<script src="data/pathways/03-lipids.js"></script>
+<script src="data/pathways/04-amino-acids.js"></script>
+<script src="data/pathways/05-nucleotides.js"></script>
+<script src="data/pathways/06-special-products.js"></script>
+<script src="data/pathways/07-micronutrients.js"></script>
+<script src="data/molecules.js"></script>
+<script src="data/cofactors.js"></script>
+<script src="data/body.js"></script>
+<script src="data/blocks.js"></script>
+<script src="data/routes.js"></script>
+<script src="data/sources.js"></script>
+<script src="data/look.js"></script>
+<script src="data/layout.js"></script>
+<script src="src/geometry.js"></script>
+<script src="src/map.js"></script>
+<script src="src/search.js"></script>
+<script src="src/trace.js"></script>
+<script src="src/viewer3d.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
