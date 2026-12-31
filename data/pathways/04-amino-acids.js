@@ -1,0 +1,110 @@
+// Amino acids, nitrogen and one-carbon metabolism.
+zone('nit', 'Nitrogen collection', { fam: 'amino', comp: 'c', at: 'BCH 206, 1.2 to 1.5, pages 223 to 224' },
+`ala 0 0; pyr 0 1; asp 1 0; oaa 1 1; asn 1 -1; glu 0 2; gln 1 2; glu@m 0 3.2; akg@m 0 4.4; nh3@m 1 4.4; gln@m 1 3.2; ser 2 0; pyr#2 2 1; gly 2 2; thr 3 0; kb2 3 1; ppcoa 3 2`, [
+['alt2', 'ala > pyr', 'Alanine transaminase', { same: 'alt', c: 'akg > glu' }],
+['got1n', 'asp > oaa', 'Aspartate transaminase', { same: 'got1', c: 'akg > glu' }],
+['asns', 'asp > asn', 'Asparagine synthetase', { ec: '6.3.5.4', g: 'ASNS', c: 'gln + ATP > glu + AMP + PPi', cf: 'mg', b: .4, one: 'Makes asparagine.', clin: 'Leukaemia cells make too little asparagine. Asparaginase therapy removes it from their blood supply.', at: 'BCH 202, 4.3.5, page 218' }],
+['aspg', 'asn > asp', 'Asparaginase', { ec: '3.5.1.1', g: 'ASRGL1', c: 'H2O > NH3', b: .4, one: 'Releases ammonia and aspartate.', at: 'BCH 301, 3.2.1, page 236' }],
+['glul', 'glu > gln', 'Glutamine synthetase', { ec: '6.3.1.2', g: 'GLUL', c: 'NH3 + ATP > ADP + Pi', cf: 'mg mn', one: 'Makes ammonia safe for transport. Brain and muscle depend on it.', clin: 'In high blood ammonia, glutamine collects in astrocytes and the brain swells.', at: 'BCH 206, 1.5.2, page 223' }],
+['glnt', 'gln > gln@m', 'Glutamine carrier', { t: 1, f: 'Glutamine entry into the mitochondrion', g: 'SLC1A5', one: 'Glutamine carries two nitrogens to liver, kidney and intestine.', at: 'BCH 206, 1.5.2, page 223' }],
+['gls', 'gln@m > glu@m', 'Glutaminase', { ec: '3.5.1.2', g: 'GLS GLS2', c: 'H2O > NH3', one: 'Releases ammonia in the kidney and liver. Kidney ammonia removes acid.', at: 'BCH 206, 1.5.2, page 223' }],
+['glut_', 'glu > glu@m', 'Glutamate carrier', { t: 1, r: 1, f: 'Mitochondrial glutamate carrier', g: 'SLC25A22', one: 'Glutamate brings amino groups into the mitochondrion.', at: 'BCH 206, 1.3, page 223' }],
+['gdh', 'glu@m > akg@m + nh3@m', 'Glutamate DH', { f: 'Glutamate dehydrogenase', ec: '1.4.1.3', g: 'GLUD1', c: 'NAD + H2O > NADH', r: 1, one: 'Releases the amino group as ammonia. The carbon goes to the citric acid cycle.', act: 'ADP, GDP and leucine.', inh: 'GTP and ATP.', clin: 'A gain of function causes low glucose together with high ammonia.', at: 'BCH 206, 1.3.1, page 223' }],
+['sds', 'ser > pyr#2', 'Serine dehydratase', { ec: '4.3.1.17', g: 'SDS', c: '> NH3', cf: 'plp', one: 'Removes the amino group without oxidation.', at: 'BCH 206, 1.3.3, page 223' }],
+['shmtn', 'ser > gly', 'SHMT', { same: 'shmt', b: .6, c: 'thf > mthf + H2O' }],
+['tds', 'thr > kb2', 'Threonine dehydratase', { ec: '4.3.1.19', g: 'SDS', c: '> NH3', cf: 'plp', one: 'Threonine can become propionyl-CoA.', at: 'BCH 301, 3.4.1, page 236' }],
+['bckd2', 'kb2 > ppcoa', 'α-Ketobutyrate DH', { f: 'α-Ketobutyrate oxidation by a mitochondrial dehydrogenase complex', multi: 1, c: 'NAD + CoA > NADH + CO2', one: 'Makes propionyl-CoA, which becomes succinyl-CoA.', at: 'BCH 301, 3.4.1, page 236' }],
+]);
+
+zone('urea', 'Urea cycle', { fam: 'amino', comp: 'c', at: 'BCH 206, 2.1, page 224' },
+`nh3@m 0 0; cp@m 0 1; citr@m 0 2; orn@m 1.1 2; citr 0 3.3; argsuc 0 4.3; arg 1.1 4.3; orn 1.1 3.3; urea 2 4.3; asp -.95 4.3; fum .55 5.2; nag@m 1.1 .5; accoa@m 1.1 -.4; mal 1.5 5.2`, [
+['cps1', 'nh3@m > cp@m', 'CPS I', { f: 'Carbamoyl phosphate synthetase I', ec: '6.3.4.16', g: 'CPS1', c: 'HCO3 + 2 ATP > 2 ADP + Pi', cf: 'mg', rl: 1, one: 'The rate-limiting step. It traps free ammonia in the mitochondrion.', act: 'N-Acetylglutamate. The enzyme must have it.', clin: 'Its deficiency is hyperammonaemia type I.', ex: 'CPS I: mitochondrion, ammonia, urea. CPS II: cytosol, glutamine, pyrimidines.', at: 'BCH 206, 2.1.2, page 224' }],
+['otc', 'cp@m + orn@m > citr@m', 'OTC', { f: 'Ornithine transcarbamoylase', ec: '2.1.3.3', g: 'OTC', c: '> Pi', one: 'Joins carbamoyl phosphate to ornithine.', clin: 'OTC deficiency is the most common urea cycle defect. It is X-linked. Ammonia and orotic acid are high.', at: 'BCH 206, 2.1.3 and 2.4.1, page 224' }],
+['ornt', 'citr@m > citr', 'Ornithine-citrulline carrier', { lab: 'ORNT1', t: 1, f: 'Ornithine-citrulline antiporter (ORNT1)', g: 'SLC25A15', one: 'Moves citrulline out and ornithine in.', clin: 'A defect causes the HHH syndrome: high ornithine, high ammonia and homocitrulline in urine.', at: 'BCH 206, 2.1.10, page 224' }],
+['ass', 'citr + asp > argsuc', 'ASS', { f: 'Argininosuccinate synthetase', ec: '6.3.4.5', g: 'ASS1', c: 'ATP > AMP + PPi', cf: 'mg', one: 'Aspartate brings the second nitrogen.', clin: 'Its deficiency is citrullinaemia.', at: 'BCH 206, 2.1.4, page 224' }],
+['asl', 'argsuc > arg + fum', 'ASL', { f: 'Argininosuccinate lyase', ec: '4.3.2.1', g: 'ASL', r: 1, one: 'Releases fumarate. This connects the urea cycle with the citric acid cycle.', clin: 'Its deficiency is argininosuccinic aciduria, with brittle hair.', at: 'BCH 206, 2.1.5, page 224' }],
+['arg1', 'arg > urea + orn', 'Arginase', { ec: '3.5.3.1', g: 'ARG1', c: 'H2O >', cf: 'mn', one: 'Releases urea. Ornithine starts the cycle again.', clin: 'Its deficiency is argininaemia, with spastic legs.', at: 'BCH 206, 2.1.6, page 224' }],
+['orntin', 'orn > orn@m', 'ORNT1', { same: 'ornt', t: 1 }],
+['nags', 'accoa@m > nag@m', 'NAG synthase', { f: 'N-Acetylglutamate synthase', ec: '2.3.1.1', g: 'NAGS', c: 'glu > CoA', one: 'Makes the signal that switches on the urea cycle.', act: 'Arginine.', clin: 'Its deficiency responds to carglumic acid.', at: 'BCH 206, 2.2.1, page 224' }],
+['fhc', 'fum > mal', 'Fumarase, cytosol', { f: 'Fumarase, cytosolic form', ec: '4.2.1.2', g: 'FH', c: 'H2O >', r: 1, one: 'Malate goes back to the citric acid cycle or to glucose. This is the Krebs bicycle.', at: 'BCH 206, 2.1.9, page 224' }],
+]);
+
+zone('aaf', 'Glutamate family', { fam: 'amino', comp: 'm', at: 'BCH 301, 3.3 and 4.1, page 236' },
+`pro 0 0; p5c 0 1; glu 0 2; orn 1 1; arg 1 0; his 2.2 0; urocan 2.2 1; figlu 2.2 2; akg 0 3.2; ssa 1 3.4; gaba 1 2.6; suc 1 4.4`, [
+['prodh', 'pro > p5c', 'Proline oxidase', { f: 'Proline dehydrogenase', ec: '1.5.5.2', g: 'PRODH', c: 'FAD > FADH2', cf: 'fad', b: .4, one: 'Starts proline breakdown.' }],
+['pycr', 'p5c > pro', 'P5C reductase', { f: 'Pyrroline-5-carboxylate reductase', ec: '1.5.1.2', g: 'PYCR1', c: 'NADPH > NADP', b: .4, one: 'Makes proline.' }],
+['p5cdh', 'p5c > glu', 'P5C dehydrogenase', { f: 'Pyrroline-5-carboxylate dehydrogenase', ec: '1.2.1.88', g: 'ALDH4A1', c: 'NAD + H2O > NADH', b: .4, one: 'Makes glutamate from proline and ornithine.' }],
+['p5cs', 'glu > p5c', 'P5C synthase', { f: 'Pyrroline-5-carboxylate synthase', ec: '1.2.1.41', g: 'ALDH18A1', c: 'ATP + NADPH > ADP + NADP + Pi', b: .4, one: 'Starts proline and ornithine synthesis from glutamate.' }],
+['oat', 'orn > p5c', 'Ornithine transaminase', { f: 'Ornithine aminotransferase', ec: '2.6.1.13', g: 'OAT', c: 'akg > glu + H2O', cf: 'plp', r: 1, one: 'Connects the urea cycle with proline and glutamate.' }],
+['arg2', 'arg > orn', 'Arginase II', { ec: '3.5.3.1', g: 'ARG2', c: 'H2O > urea', cf: 'mn', one: 'The mitochondrial form of arginase.' }],
+['gdhf', 'glu > akg', 'Glutamate DH', { same: 'gdh', c: 'NAD + H2O > NADH + NH3' }],
+['hal', 'his > urocan', 'Histidase', { ec: '4.3.1.3', g: 'HAL', c: '> NH3', one: 'Removes ammonia from histidine. In the cell, this route is in the cytosol.', clin: 'Its deficiency is histidinaemia, which is usually harmless.' }],
+['uroc', 'urocan > figlu', 'Urocanase, amidase', { f: 'Urocanate hydratase, then imidazolonepropionase', ec: '4.2.1.49', g: 'UROC1 AMDHD1', c: '2 H2O >', one: 'Two steps, drawn as one.' }],
+['ftcd', 'figlu > glu', 'FTCD', { f: 'Formimidoyltransferase', ec: '2.1.2.5', g: 'FTCD', c: 'thf > formimino-THF', cf: 'plp', one: 'Gives a one-carbon group to folate and makes glutamate.', clin: 'In folate deficiency, FIGLU increases in urine after a histidine load.' }],
+['gad', 'glu > gaba', 'Glutamate decarboxylase', { ec: '4.1.1.15', g: 'GAD1 GAD2', c: '> CO2', cf: 'plp', one: 'Makes GABA, the main inhibitory neurotransmitter of the brain.', clin: 'Vitamin B6 deficiency can cause convulsions in infants.', at: 'BCH 309, 5.1.4, page 255' }],
+['abat', 'gaba > ssa', 'GABA transaminase', { ec: '2.6.1.19', g: 'ABAT', c: 'akg > glu', cf: 'plp', one: 'Breaks down GABA. This is the GABA shunt.', inh: 'Vigabatrin.', at: 'BCH 309, 5.1.4, page 255' }],
+['ssadh', 'ssa > suc', 'SSA dehydrogenase', { f: 'Succinate-semialdehyde dehydrogenase', ec: '1.2.1.24', g: 'ALDH5A1', c: 'NAD + H2O > NADH', one: 'Returns the carbon to the citric acid cycle.', at: 'BCH 309, 5.1.4, page 255' }],
+]);
+
+zone('bcaa', 'Branched-chain amino acids and lysine', { fam: 'amino', comp: 'm', at: 'BCH 301, 3.4 and 3.5, page 236' },
+`leu 0 0; kic 0 1; ivcoa 0 2; mccoa 0 3; hmgcoa 0 4; val 1 0; kiv 1 1; ibcoa 1 2; ppcoa 1 3; ile 2 0; kmv 2 1; mbcoa 2 2; ppcoa#2 2 3; lys 3 0; aaa 3 1; glutcoa 3 2; crotcoa 3 3; aacoa 3 4`, [
+['bcat', 'leu > kic', 'BCAT', { f: 'Branched-chain amino acid transaminase', ec: '2.6.1.42', g: 'BCAT1 BCAT2', c: 'akg > glu', cf: 'plp', r: 1, one: 'Occurs mostly in muscle, not in the liver.' }],
+['bckd', 'kic > ivcoa', 'BCKD complex', { f: 'Branched-chain α-keto acid dehydrogenase complex', ec: '1.2.4.4', g: 'BCKDHA BCKDHB DBT', c: 'NAD + CoA > NADH + CO2', cf: 'tpp lipoate fad', rl: 1, one: 'Uses the same five coenzymes as pyruvate dehydrogenase.', clin: 'Its deficiency is maple syrup urine disease: sweet-smelling urine and encephalopathy in newborns. Some forms respond to thiamine.', at: 'BCH 206, 3.3.1, page 224' }],
+['ivd', 'ivcoa > mccoa', 'Isovaleryl-CoA DH', { f: 'Isovaleryl-CoA dehydrogenase', ec: '1.3.8.4', g: 'IVD', c: 'FAD > FADH2', cf: 'fad', one: 'A step in leucine breakdown.', clin: 'Its deficiency is isovaleric acidaemia, with a sweaty feet odour.' }],
+['mccc', 'mccoa > hmgcoa', 'MCC, hydratase', { f: '3-Methylcrotonyl-CoA carboxylase, then a hydratase', ec: '6.4.1.4', g: 'MCCC1 MCCC2 AUH', c: 'ATP + HCO3 + H2O > ADP + Pi', cf: 'biotin', one: 'Two steps, drawn as one. Leucine becomes HMG-CoA, thus it is purely ketogenic.' }],
+['bcatv', 'val > kiv', 'BCAT', { same: 'bcat', c: 'akg > glu' }],
+['bckdv', 'kiv > ibcoa', 'BCKD complex', { same: 'bckd', c: 'NAD + CoA > NADH + CO2' }],
+['valx', 'ibcoa > ppcoa', 'Five steps', { f: 'Valine breakdown, isobutyryl-CoA to propionyl-CoA (several steps)', multi: 1, g: 'ACAD8', one: 'Several steps, drawn as one. Valine is glucogenic.' }],
+['bcati', 'ile > kmv', 'BCAT', { same: 'bcat', c: 'akg > glu' }],
+['bckdi', 'kmv > mbcoa', 'BCKD complex', { same: 'bckd', c: 'NAD + CoA > NADH + CO2' }],
+['ilex', 'mbcoa > ppcoa#2', 'Four steps', { f: 'Isoleucine breakdown, 2-methylbutyryl-CoA to propionyl-CoA and acetyl-CoA (several steps)', multi: 1, g: 'ACADSB', c: 'CoA > accoa', one: 'Several steps, drawn as one. Isoleucine is glucogenic and ketogenic.' }],
+['aass', 'lys > aaa', 'Saccharopine route', { f: 'α-Aminoadipic semialdehyde synthase, then a dehydrogenase', ec: '1.5.1.8', g: 'AASS ALDH7A1', c: 'akg > glu', one: 'Several steps, drawn as one. The two amino groups leave by a different way: lysine has no transaminase.' }],
+['lysx', 'aaa > glutcoa', 'Transaminase, DH', { f: 'Aminoadipate aminotransferase, then a dehydrogenase complex', ec: '2.6.1.39', g: 'AADAT DHTKD1', c: 'akg + NAD + CoA > glu + NADH + CO2', cf: 'plp', one: 'Two steps, drawn as one.' }],
+['gcdh', 'glutcoa > crotcoa', 'Glutaryl-CoA DH', { f: 'Glutaryl-CoA dehydrogenase', ec: '1.3.8.6', g: 'GCDH', c: 'FAD > FADH2 + CO2', cf: 'fad', one: 'A step in lysine and tryptophan breakdown.', clin: 'Its deficiency is glutaric aciduria type I.' }],
+['crotx', 'crotcoa > aacoa', 'Hydratase, DH', { f: 'Enoyl-CoA hydratase, then hydroxyacyl-CoA dehydrogenase', ec: '4.2.1.17', g: 'ECHS1 HADH', c: 'NAD + H2O > NADH', one: 'Two steps, drawn as one. Lysine is purely ketogenic.' }],
+]);
+
+zone('phe', 'Phenylalanine and tyrosine breakdown', { fam: 'amino', comp: 'c', at: 'BCH 206, 3.1, pages 224 to 225' },
+`phe 0 0; ppyr 1 0; tyr 0 1; hpp 0 2; hga 0 3; maa 0 4; faa 0 5; fum 0 6; acac 1 6; paa 1 1`, [
+['pah', 'phe > tyr', 'Phenylalanine hydroxylase', { lab: 'Phe hydroxylase', ec: '1.14.16.1', g: 'PAH', c: 'O2 + bh4 > bh2 + H2O', cf: 'fe bh4', rl: 1, one: 'Makes tyrosine from phenylalanine.', clin: 'Its deficiency is phenylketonuria: intellectual disability, seizures, fair skin and a mousy odour. Treatment is a low-phenylalanine diet, and tyrosine becomes essential.', at: 'BCH 206, 3.1.1, page 224' }],
+['phet', 'phe > ppyr', 'Transaminase', { f: 'Phenylalanine transamination', ec: '2.6.1.5', g: 'TAT', c: 'akg > glu', cf: 'plp', one: 'This route is important only when phenylalanine is very high.' }],
+['ppyrx', 'ppyr > paa', 'To phenylacetate', { f: 'Phenylpyruvate to phenylacetate and phenyllactate', multi: 1, c: '> CO2', one: 'Phenylacetate gives the mousy odour of phenylketonuria.' }],
+['tat', 'tyr > hpp', 'Tyr transaminase', { f: 'Tyrosine aminotransferase', ec: '2.6.1.5', g: 'TAT', c: 'akg > glu', cf: 'plp', one: 'Starts tyrosine breakdown.', clin: 'Its deficiency is tyrosinaemia type II, with eye and skin lesions.' }],
+['hpd', 'hpp > hga', 'HPP dioxygenase', { f: '4-Hydroxyphenylpyruvate dioxygenase', ec: '1.13.11.27', g: 'HPD', c: 'O2 > CO2', cf: 'fe', one: 'Makes homogentisate. Vitamin C protects this enzyme.', inh: 'Nitisinone, which treats tyrosinaemia type I.' }],
+['hgd', 'hga > maa', 'Homogentisate oxidase', { f: 'Homogentisate 1,2-dioxygenase', ec: '1.13.11.5', g: 'HGD', c: 'O2 >', cf: 'fe', one: 'Opens the ring.', clin: 'Its deficiency is alkaptonuria: urine becomes dark on standing, with ochronosis and arthritis.', at: 'BCH 206, 3.1.3, page 225' }],
+['gstz', 'maa > faa', 'MAA isomerase', { f: 'Maleylacetoacetate isomerase', ec: '5.2.1.2', g: 'GSTZ1', cf: 'gsh', one: 'Changes the shape of the molecule.' }],
+['fah', 'faa > fum + acac', 'FAA hydrolase', { f: 'Fumarylacetoacetate hydrolase', ec: '3.7.1.2', g: 'FAH', c: 'H2O >', one: 'Gives fumarate (glucogenic) and acetoacetate (ketogenic).', clin: 'Its deficiency is tyrosinaemia type I: liver and kidney failure, and a cabbage odour.', at: 'BCH 206, 3.1.2, page 225' }],
+]);
+
+zone('one', 'One-carbon and methionine cycles', { fam: 'amino', comp: 'c', at: 'BCH 206, 4.3 and BCH 301, 3.4.2, pages 225 and 236' },
+`fol 0 0; dhf 0 1; thf 0 2; mthf 0 3.3; methf 1 2.65; fthf 1 1.4; dump 2 .6; dtmp 1.2 .5; ser -1 2.2; gly -1 3.2; hcy 2 3.3; met 2 2.3; sam 3 2.3; sah 3 3.3; cysta 2 4.4; cys 2 5.4; betaine 3 1.3; ser#2 1 4.4; taur 3 5.4; so4 3 4.4`, [
+['dhfr1', 'fol > dhf', 'DHFR', { f: 'Dihydrofolate reductase', same: 'dhfr', c: 'NADPH > NADP' }],
+['dhfr', 'dhf > thf', 'DHFR', { f: 'Dihydrofolate reductase', ec: '1.5.1.3', g: 'DHFR', c: 'NADPH > NADP', one: 'Keeps folate in the active form.', inh: 'Methotrexate. Trimethoprim blocks the bacterial enzyme.', at: 'BCH 202, 3.1.5, page 217' }],
+['shmt', 'thf > mthf', 'SHMT', { f: 'Serine hydroxymethyltransferase', ec: '2.1.2.1', g: 'SHMT1 SHMT2', c: 'ser > gly + H2O', cf: 'plp', r: 1, one: 'Serine gives one carbon to folate and becomes glycine. This is the main source of one-carbon groups.' }],
+['serl', 'ser > gly', 'SHMT', { same: 'shmt', c: 'thf > mthf + H2O' }],
+['mthfd', 'mthf > fthf', 'MTHFD1', { f: 'Methylene-THF dehydrogenase and cyclohydrolase', ec: '1.5.1.5', g: 'MTHFD1', c: 'NADP + H2O > NADPH', r: 1, one: 'Two steps, drawn as one. The product supplies carbons 2 and 8 of purines.' }],
+['mthfd3', 'fthf > thf', 'Formyl transfer', { f: 'Formyl transfer to purines (GART and ATIC)', ec: '2.1.2.2', g: 'GART ATIC', c: '> formyl group', nb: 'The formyl group goes into the purine ring.', one: 'Purine synthesis uses the formyl group and releases tetrahydrofolate.' }],
+['tyms', 'dump > dtmp', 'Thymidylate synthase', { same: 'tymsd', c: 'mthf > dhf' }],
+['mthfr', 'mthf > methf', 'MTHFR', { f: 'Methylene-THF reductase', ec: '1.5.1.53', g: 'MTHFR', c: 'NADPH > NADP', cf: 'fad', one: 'Makes 5-methyl-THF. This step is irreversible.', clin: 'The C677T variant can increase homocysteine.', at: 'BCH 206, 3.2.4, page 225' }],
+['mtrf', 'methf > thf', 'Methionine synthase', { same: 'mtr', c: 'hcy > met' }],
+['mtr', 'hcy > met', 'Methionine synthase', { ec: '2.1.1.13', g: 'MTR', c: 'methf > thf', cf: 'b12 zn', one: 'Folate and vitamin B12 meet here.', clin: 'In B12 deficiency, folate stays as methyl-THF. This is the folate trap. It causes megaloblastic anaemia.', at: 'BCH 204, 2.1.8, page 220' }],
+['bhmt', 'betaine > met', 'BHMT', { f: 'Betaine-homocysteine methyltransferase', ec: '2.1.1.5', g: 'BHMT', c: 'hcy > dimethylglycine', nb: 'The methyl group moves from betaine to homocysteine.', cf: 'zn', one: 'A second route from homocysteine to methionine, in the liver.' }],
+['mat', 'met > sam', 'SAM synthetase', { f: 'Methionine adenosyltransferase', ec: '2.5.1.6', g: 'MAT1A MAT2A', c: 'ATP + H2O > PPi + Pi', cf: 'mg k', one: 'Makes S-adenosylmethionine, the main methyl donor.' }],
+['mt', 'sam > sah', 'Methyltransferases', { f: 'Many methyltransferases', multi: 1, c: 'acceptor > methyl-acceptor', one: 'Give methyl groups to DNA, adrenaline, creatine, phosphatidylcholine and others.' }],
+['ahcy', 'sah > hcy', 'SAH hydrolase', { f: 'Adenosylhomocysteinase', ec: '3.13.2.1', g: 'AHCY', c: 'H2O > ado', cf: 'nad', r: 1, one: 'Releases homocysteine.' }],
+['cbs', 'hcy + ser#2 > cysta', 'Cystathionine β-synthase', { ec: '4.2.1.22', g: 'CBS', c: '> H2O', cf: 'plp haem', one: 'Sends homocysteine to cysteine.', act: 'S-Adenosylmethionine.', clin: 'Its deficiency is homocystinuria: the lens moves down, long limbs, thrombosis and intellectual disability. Vitamin B6 helps some patients.', at: 'BCH 206, 3.2.1, page 225' }],
+['cth', 'cysta > cys', 'Cystathionase', { f: 'Cystathionine γ-lyase', ec: '4.4.1.1', g: 'CTH', c: 'H2O > kb2 + NH3', cf: 'plp', one: 'Makes cysteine. Its sulphur comes from methionine and its carbon from serine.' }],
+['cdo', 'cys > taur', 'To taurine', { f: 'Cysteine dioxygenase, decarboxylase and an oxidase', ec: '1.13.11.20', g: 'CDO1 CSAD', c: 'O2 > CO2', cf: 'fe plp', one: 'Three steps, drawn as one. Taurine makes bile salts.', at: 'BCH 206, 1.4.2, page 223' }],
+['suox', 'cys > so4', 'Sulphite oxidase route', { f: 'Cysteine to sulphate. Sulphite oxidase is the last step.', ec: '1.8.3.1', g: 'SUOX', c: '> pyr + NH3', nb: 'Several steps. Carbon leaves as pyruvate.', cf: 'mo', one: 'Several steps, drawn as one. The sulphate makes PAPS for detoxification.' }],
+]);
+
+zone('serg', 'Serine and glycine', { fam: 'amino', comp: 'c', at: 'BCH 202, 4.3.2 and BCH 301, 4.1.1, pages 218 and 236' },
+`pg3 0 0; phpyr 0 1; pser 0 2; ser 0 3; gly 0 4; glyox 1 3.5; oxal 1 4.5; co2nh3 0 5`, [
+['phgdh', 'pg3 > phpyr', '3-PG dehydrogenase', { f: '3-Phosphoglycerate dehydrogenase', ec: '1.1.1.95', g: 'PHGDH', c: 'NAD > NADH', rl: 1, one: 'Takes carbon from glycolysis to make serine.', inh: 'Serine.' }],
+['psat', 'phpyr > pser', 'P-Ser transaminase', { f: 'Phosphoserine aminotransferase', ec: '2.6.1.52', g: 'PSAT1', c: 'glu > akg', cf: 'plp', r: 1, one: 'Adds the amino group.' }],
+['psph', 'pser > ser', 'P-Ser phosphatase', { f: 'Phosphoserine phosphatase', ec: '3.1.3.3', g: 'PSPH', c: 'H2O > Pi', cf: 'mg', one: 'Makes serine.' }],
+['shmtg', 'ser > gly', 'SHMT', { same: 'shmt', c: 'thf > mthf + H2O' }],
+['gcs', 'gly > co2nh3', 'Glycine cleavage', { f: 'Glycine cleavage system', ec: '1.4.4.2', g: 'GLDC AMT GCSH DLD', c: 'thf + NAD > mthf + NADH', nb: 'The product node shows CO₂ and NH₃ together.', cf: 'plp lipoate', one: 'Breaks glycine in the mitochondrion and gives one carbon to folate.', clin: 'Its deficiency is non-ketotic hyperglycinaemia: severe seizures in newborns.', at: 'BCH 301, 3.1.1, page 236' }],
+['agxt', 'glyox > gly', 'AGT', { f: 'Alanine-glyoxylate aminotransferase', ec: '2.6.1.44', g: 'AGXT', c: 'ala > pyr', cf: 'plp', one: 'Removes glyoxylate in peroxisomes.', clin: 'Its deficiency is primary hyperoxaluria type 1, with kidney stones.' }],
+['hao', 'glyox > oxal', 'To oxalate', { f: 'Glyoxylate oxidation', ec: '1.1.1.27', g: 'LDHA', c: 'NAD + H2O > NADH', one: 'Too much oxalate makes calcium oxalate stones.' }],
+]);
